@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "AIlytics — AI Usage & Conversation Manager",
+  "version": "0.3.0",
+  "description": "Manage and track your usage across AI platforms. MVP: bulk-delete ChatGPT conversations, 100% local.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "AIlytics — click to open panel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": [
+        "content-scripts/common/logger.js",
+        "content-scripts/common/dom-utils.js",
+        "content-scripts/common/messaging.js",
+        "content-scripts/platforms/platform-interface.js",
+        "content-scripts/platforms/chatgpt/chatgpt-selectors.js",
+        "content-scripts/platforms/chatgpt/chatgpt-adapter.js",
+        "content-scripts/platforms/chatgpt/bulk-delete-ui.js",
+        "content-scripts/platforms/chatgpt/bulk-delete-controller.js",
+        "content-scripts/content-entry.js"
+      ],
+      "css": ["styles/bulk-delete.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

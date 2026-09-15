@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AIlytics</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <button id="close-popup-btn" class="close-btn" type="button" aria-label="Close">✕</button>
+
+  <h1>AIlytics</h1>
+  <p class="subtitle">AI usage &amp; conversation manager</p>
+
+  <div id="status" class="status">Checking current tab…</div>
+
+  <div id="chatgpt-panel" style="display:none;">
+    <button id="toggle-bulk-btn" class="ailytics-card" type="button">
+      <span class="card-icon">☑️</span>
+      <span class="card-text">
+        <span class="card-title" id="toggle-bulk-title">Select Bulk Chats</span>
+        <span class="card-desc" id="toggle-bulk-desc">Show checkboxes on every chat so you can pick which ones to delete.</span>
+      </span>
+    </button>
+
+    <div id="selection-info" class="selection-info" style="display:none;">
+      <span id="selected-count-label">0 selected</span>
+      <button id="select-all-link" type="button" class="link-btn">Select all</button>
+      <button id="clear-selection-link" type="button" class="link-btn">Clear</button>
+    </div>
+
+    <button id="bulk-delete-btn" class="ailytics-card danger" type="button" disabled>
+      <span class="card-icon">🗑️</span>
+      <span class="card-text">
+        <span class="card-title">Bulk Delete Selected</span>
+        <span class="card-desc">Permanently deletes the chats you selected, one by one.</span>
+      </span>
+    </button>
+
+    <p id="delete-in-progress-note" class="hint" style="display:none;">
+      Deletion is running on the ChatGPT tab — you can watch progress there. This popup will stay open; close it anytime with ✕.
+    </p>
+  </div>
+
+  <div id="unsupported-panel" style="display:none;">
+    <p>AIlytics currently supports <strong>ChatGPT</strong> only.</p>
+    <p class="hint">Open a ChatGPT tab (chatgpt.com) to use bulk delete.</p>
+  </div>
+
+  <footer>v0.2.1 — All processing stays local to your browser.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
